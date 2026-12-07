@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="checkers-rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+  <description>
+    Wszystkie kategorie reguł PMD dla Javy (poza "documentation", którą zastępuje Checkstyle).
+    Wyłączono tylko reguły czysto stylistyczne lub wzajemnie sprzeczne - uzasadnienia poniżej.
+  </description>
+
+  <rule ref="category/java/bestpractices.xml">
+    <!-- Testy w stylu Arrange-Act-Assert sprawdzają jeden scenariusz kilkoma powiązanymi
+         asercjami; komunikat asercji powielałby nazwę metody testowej. -->
+    <exclude name="UnitTestContainsTooManyAsserts"/>
+    <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
+    <!-- Serwer i klient konsolowy celowo piszą na System.out. -->
+    <exclude name="SystemPrintln"/>
+  </rule>
+
+  <rule ref="category/java/codestyle.xml">
+    <!-- Google Java Style (Checkstyle) nie wymaga final przy parametrach; to czysty szum. -->
+    <exclude name="MethodArgumentCouldBeFinal"/>
+    <!-- Sprzeczna z regułą UnnecessaryConstructor z tej samej kategorii. -->
+    <exclude name="AtLeastOneConstructor"/>
+    <!-- Move, Field, Board, row, col, dx, dy to naturalne nazwy dziedzinowe. -->
+    <exclude name="ShortClassName"/>
+    <exclude name="ShortVariable"/>
+    <!-- Wczesny return (guard clause) jest czytelniejszy niż jedna instrukcja return. -->
+    <exclude name="OnlyOneReturn"/>
+    <!-- Testy JUnit/Mockito naturalnie importują statycznie wiele metod. -->
+    <exclude name="TooManyStaticImports"/>
+  </rule>
+
+  <rule ref="category/java/design.xml">
+    <!-- Zgłasza każde wywołanie metody na obiekcie zwróconym z innej metody
+         (np. move.from().col()), co przy rekordach jest nieuniknione. -->
+    <exclude name="LawOfDemeter"/>
+    <!-- Wymaga ręcznej konfiguracji listy pakietów; bez niej PMD ją wyłącza z ostrzeżeniem. -->
+    <exclude name="LoosePackageCoupling"/>
+  </rule>
+
+  <rule ref="category/java/errorprone.xml"/>
+  <rule ref="category/java/multithreading.xml">
+    <!-- Reguła dla aplikacji J2EE. Serwer gry musi obsługiwać każdego gracza
+         w osobnym wątku (ExecutorService), tego wymaga architektura klient-serwer. -->
+    <exclude name="DoNotUseThreads"/>
+  </rule>
+  <rule ref="category/java/performance.xml"/>
+  <rule ref="category/java/security.xml"/>
+</ruleset>
