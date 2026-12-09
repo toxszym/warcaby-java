@@ -34,6 +34,12 @@ class BoardTest {
     }
 
     @Test
+    void hasSixtyFourFieldsStartingFromA1() {
+        assertEquals(64, board.getFields().size());
+        assertEquals(Position.parse("A1"), board.getFields().get(0).getPosition());
+    }
+
+    @Test
     void stateStringStartsFromA1() {
         board.placePiece(Position.parse("A1"), WHITE_MAN);
         board.placePiece(Position.parse("H8"), BLACK_MAN);

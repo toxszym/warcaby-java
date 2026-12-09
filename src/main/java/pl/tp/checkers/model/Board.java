@@ -1,5 +1,8 @@
 package pl.tp.checkers.model;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Plansza 8x8 złożona z pól. Nie zna zasad gry: tylko przechowuje i przestawia piony.
  * Zasady są w pakiecie logic, dzięki czemu w kolejnych iteracjach można dodawać reguły
@@ -30,6 +33,15 @@ public class Board {
      */
     public Field getField(Position position) {
         return fields[position.row()][position.col()];
+    }
+
+    /**
+     * Zwraca wszystkie pola planszy, wiersz po wierszu, zaczynając od A1.
+     *
+     * @return niemodyfikowalna lista 64 pól
+     */
+    public List<Field> getFields() {
+        return Arrays.stream(fields).flatMap(Arrays::stream).toList();
     }
 
     /**
@@ -80,10 +92,8 @@ public class Board {
      */
     public String toStateString() {
         final StringBuilder state = new StringBuilder(Position.BOARD_SIZE * Position.BOARD_SIZE);
-        for (final Field[] row : fields) {
-            for (final Field field : row) {
-                state.append(field.isEmpty() ? EMPTY_SYMBOL : field.getPiece().symbol());
-            }
+        for (final Field field : getFields()) {
+            state.append(field.isEmpty() ? EMPTY_SYMBOL : field.getPiece().symbol());
         }
         return state.toString();
     }
