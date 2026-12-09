@@ -47,7 +47,7 @@ classDiagram
             +setPiece(Piece piece) void
         }
         class Board {
-            -fields Field[8][8]
+            -fields Field[][]
             +getField(Position p) Field
             +getFields() List~Field~
             +getPiece(Position p) Piece
