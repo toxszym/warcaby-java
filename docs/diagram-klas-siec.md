@@ -32,6 +32,27 @@ classDiagram
         -Socket socket
         +listen(GameSession session) void
     }
+    class CheckersClient {
+        +main(String[] args)$ void
+    }
+    class ServerConnection {
+        -Socket socket
+        +send(String msg) void
+        +listen(ServerMessageListener listener) void
+        +isClosed() boolean
+        +close() void
+    }
+    class ServerMessageListener {
+        <<interface>>
+        +onMessage(String line) void
+        +onConnectionClosed() void
+    }
+    class ConsoleView {
+        -PrintStream out
+    }
+    class BoardRenderer {
+        +render(String state)$ String
+    }
     Game <|.. FakeGame
     Player <|.. SocketPlayer
     CheckersServer ..> GameSession : tworzy
@@ -39,4 +60,10 @@ classDiagram
     GameSession --> Game
     GameSession --> "2" Player
     SocketPlayer ..> GameSession : przekazuje linie
+    ServerMessageListener <|.. ConsoleView
+    CheckersClient ..> ServerConnection : tworzy
+    CheckersClient ..> ConsoleView : tworzy
+    ServerConnection ..> ServerMessageListener : powiadamia
+    ConsoleView ..> BoardRenderer
+    ServerConnection ..> SocketPlayer : TCP
 ```
