@@ -38,7 +38,7 @@ class ConsoleViewTest {
                 Waiting for opponent
                 Turn: BLACK
                 Moved: WHITE C3-D4
-                Invalid move: Not your turn
+                Rejected: Not your turn
                 Opponent left. Game over, type quit to exit.
                 """;
         assertEquals(expected, output());

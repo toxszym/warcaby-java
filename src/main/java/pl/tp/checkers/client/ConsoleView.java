@@ -32,7 +32,7 @@ public class ConsoleView implements ServerMessageListener {
             case Protocol.BOARD -> out.print(BoardRenderer.render(arg));
             case Protocol.TURN -> out.println("Turn: " + arg);
             case Protocol.MOVED -> out.println("Moved: " + arg);
-            case Protocol.INVALID -> out.println("Invalid move: " + arg);
+            case Protocol.INVALID -> out.println("Rejected: " + arg);
             case Protocol.OPPONENT_LEFT ->
                     out.println("Opponent left. Game over, type quit to exit.");
             default -> out.println(line);
