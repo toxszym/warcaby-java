@@ -7,12 +7,36 @@ classDiagram
     class Game {
         <<interface>>
     }
-    class GameSession
+    class FakeGame {
+        -Color current
+        -boolean finished
+    }
+    class CheckersServer {
+        +main(String[] args)$ void
+    }
+    class GameSession {
+        -Game game
+        -Player white
+        -Player black
+        -ReentrantLock lock
+        +start() void
+        +handleMessage(Player player, String line) void
+        +playerLeft(Player player) void
+    }
     class Player {
         <<interface>>
         +getColor() Color
         +send(String msg) void
     }
+    class SocketPlayer {
+        -Socket socket
+        +listen(GameSession session) void
+    }
+    Game <|.. FakeGame
+    Player <|.. SocketPlayer
+    CheckersServer ..> GameSession : tworzy
+    CheckersServer ..> SocketPlayer : tworzy
     GameSession --> Game
     GameSession --> "2" Player
+    SocketPlayer ..> GameSession : przekazuje linie
 ```
