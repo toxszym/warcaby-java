@@ -43,7 +43,9 @@ public class SocketPlayer implements Player {
 
     @Override
     public void send(String msg) {
-        out.println(msg);
+        // Zawsze \n, nie println: na Windows println wysłałby \r\n i protokół zależałby od systemu.
+        out.print(msg + "\n");
+        out.flush();
     }
 
     /**
