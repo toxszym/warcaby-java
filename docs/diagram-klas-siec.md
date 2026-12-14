@@ -11,6 +11,14 @@ classDiagram
         -Color current
         -boolean finished
     }
+    class Protocol {
+        +DEFAULT_PORT$ int
+        +WELCOME$ String
+        +MOVE$ String
+        +build(String... parts)$ String
+        +command(String line)$ String
+        +argument(String line)$ String
+    }
     class CheckersServer {
         +main(String[] args)$ void
     }
@@ -65,5 +73,9 @@ classDiagram
     CheckersClient ..> ConsoleView : tworzy
     ServerConnection ..> ServerMessageListener : powiadamia
     ConsoleView ..> BoardRenderer
+    GameSession ..> Protocol
+    CheckersServer ..> Protocol
+    CheckersClient ..> Protocol
+    ConsoleView ..> Protocol
     ServerConnection ..> SocketPlayer : TCP
 ```

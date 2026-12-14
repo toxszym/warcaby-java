@@ -47,7 +47,7 @@ public final class CheckersClient {
             return false;
         }
         if (!text.isEmpty()) {
-            connection.send(Protocol.MOVE + Protocol.SEPARATOR + text);
+            connection.send(Protocol.build(Protocol.MOVE, text));
         }
         return true;
     }

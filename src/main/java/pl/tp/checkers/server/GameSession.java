@@ -14,8 +14,6 @@ import pl.tp.checkers.protocol.Protocol;
  */
 public class GameSession {
 
-    private static final String MOVE_PREFIX = Protocol.MOVE + Protocol.SEPARATOR;
-
     private final Game game;
     private final Player white;
     private final Player black;
@@ -62,23 +60,23 @@ public class GameSession {
     }
 
     private void handle(Player player, String line) {
-        if (!line.startsWith(MOVE_PREFIX)) {
-            player.send(message(Protocol.INVALID, "Unknown command"));
+        if (!Protocol.MOVE.equals(Protocol.command(line))) {
+            player.send(Protocol.build(Protocol.INVALID, "Unknown command"));
             return;
         }
         final Move move;
         try {
-            move = Move.parse(line.substring(MOVE_PREFIX.length()));
+            move = Move.parse(Protocol.argument(line));
         } catch (IllegalArgumentException e) {
-            player.send(message(Protocol.INVALID, e.getMessage()));
+            player.send(Protocol.build(Protocol.INVALID, e.getMessage()));
             return;
         }
         final MoveResult result = game.makeMove(player.getColor(), move);
         if (!result.valid()) {
-            player.send(message(Protocol.INVALID, result.message()));
+            player.send(Protocol.build(Protocol.INVALID, result.message()));
             return;
         }
-        broadcast(message(Protocol.MOVED, player.getColor().name(), move.toString()));
+        broadcast(Protocol.build(Protocol.MOVED, player.getColor().name(), move.toString()));
         broadcastState();
     }
 
@@ -100,16 +98,12 @@ public class GameSession {
     }
 
     private void broadcastState() {
-        broadcast(message(Protocol.BOARD, game.getBoardState()));
-        broadcast(message(Protocol.TURN, game.getCurrentPlayer().name()));
+        broadcast(Protocol.build(Protocol.BOARD, game.getBoardState()));
+        broadcast(Protocol.build(Protocol.TURN, game.getCurrentPlayer().name()));
     }
 
     private void broadcast(String msg) {
         white.send(msg);
         black.send(msg);
-    }
-
-    private static String message(String... parts) {
-        return String.join(Protocol.SEPARATOR, parts);
     }
 }

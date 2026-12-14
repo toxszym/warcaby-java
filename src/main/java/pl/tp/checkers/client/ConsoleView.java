@@ -23,9 +23,8 @@ public class ConsoleView implements ServerMessageListener {
 
     @Override
     public void onMessage(String line) {
-        final String command = line.split(Protocol.SEPARATOR, 2)[0];
-        final String arg = line.substring(command.length()).strip();
-        switch (command) {
+        final String arg = Protocol.argument(line);
+        switch (Protocol.command(line)) {
             case Protocol.WELCOME -> out.println("You play " + arg);
             case Protocol.MESSAGE -> out.println(arg);
             case Protocol.START -> out.println("Game started. Enter moves like C3-D4, or quit.");
