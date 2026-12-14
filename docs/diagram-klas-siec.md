@@ -9,8 +9,17 @@ classDiagram
     }
     class Protocol {
         +DEFAULT_PORT$ int
+        +SEPARATOR$ String
         +WELCOME$ String
+        +MESSAGE$ String
+        +START$ String
+        +BOARD$ String
+        +TURN$ String
+        +MOVED$ String
+        +INVALID$ String
+        +OPPONENT_LEFT$ String
         +MOVE$ String
+        +QUIT$ String
         +build(String... parts)$ String
         +command(String line)$ String
         +argument(String line)$ String
@@ -34,6 +43,7 @@ classDiagram
     }
     class SocketPlayer {
         -Socket socket
+        -Color color
         +listen(GameSession session) void
     }
     class CheckersClient {
@@ -42,6 +52,7 @@ classDiagram
     class ServerConnection {
         -Socket socket
         +send(String msg) void
+        +quit() void
         +listen(ServerMessageListener listener) void
         +isClosed() boolean
         +close() void
@@ -59,6 +70,7 @@ classDiagram
     }
     Game <|.. CheckersGame
     CheckersServer ..> CheckersGame : tworzy
+    CheckersServer ..> StandardBoardFactory : tworzy
     Player <|.. SocketPlayer
     CheckersServer ..> GameSession : tworzy
     CheckersServer ..> SocketPlayer : tworzy
