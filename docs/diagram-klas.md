@@ -30,6 +30,7 @@ classDiagram
         }
         class Position {
             <<record>>
+            +BOARD_SIZE$ int
             +col int
             +row int
             +parse(String text)$ Position
@@ -51,6 +52,7 @@ classDiagram
         class Field {
             -position Position
             -piece Piece
+            +getPosition() Position
             +isDark() boolean
             +isEmpty() boolean
             +getPiece() Piece
@@ -81,6 +83,7 @@ classDiagram
             -board Board
             -rules List~MoveRule~
             -state GameState
+            +CheckersGame(BoardFactory factory)
             ~applyMove(Color player, Move move) MoveResult
             ~setState(GameState state) void
         }
@@ -122,13 +125,20 @@ classDiagram
     namespace protocol {
         class Protocol {
             +DEFAULT_PORT$ int
+            +SEPARATOR$ String
             +WELCOME$ String
+            +MESSAGE$ String
+            +START$ String
             +BOARD$ String
             +TURN$ String
             +MOVED$ String
             +INVALID$ String
+            +OPPONENT_LEFT$ String
             +MOVE$ String
             +QUIT$ String
+            +build(String... parts)$ String
+            +command(String line)$ String
+            +argument(String line)$ String
         }
     }
 
@@ -152,6 +162,7 @@ classDiagram
         }
         class SocketPlayer {
             -socket Socket
+            -color Color
             +listen(GameSession session) void
         }
     }
@@ -163,6 +174,7 @@ classDiagram
         class ServerConnection {
             -socket Socket
             +send(String msg) void
+            +quit() void
             +listen(ServerMessageListener listener) void
             +isClosed() boolean
             +close() void
@@ -203,6 +215,8 @@ classDiagram
     CheckersServer ..> GameSession : tworzy
     CheckersServer ..> SocketPlayer : tworzy
     CheckersServer ..> CheckersGame : tworzy
+    CheckersServer ..> StandardBoardFactory : tworzy
+    CheckersServer ..> Protocol
     GameSession --> Game
     GameSession --> "2" Player
     GameSession ..> Protocol
@@ -211,14 +225,16 @@ classDiagram
 
     CheckersClient ..> ServerConnection : tworzy
     CheckersClient ..> ConsoleView : tworzy
+    CheckersClient ..> Protocol
     ServerConnection ..> ServerMessageListener : powiadamia
     ServerMessageListener <|.. ConsoleView
     ConsoleView ..> BoardRenderer
     ConsoleView ..> Protocol
+    BoardRenderer ..> Position
 
     ServerConnection ..> SocketPlayer : TCP
 ```
 
 `BoardBuilder` (wzorzec Builder) jest w `src/test` i służy tylko do budowania układów w testach,
-więc nie ma go na diagramie. Tymczasowej zaślepki `FakeGame` też nie ma: w etapie 2 serwer
-dostaje `CheckersGame`, a zaślepka jest usuwana.
+więc nie ma go na diagramie. Zaślepki `FakeGame` też już nie ma: serwer
+tworzy prawdziwą grę `new CheckersGame(new StandardBoardFactory())`.
