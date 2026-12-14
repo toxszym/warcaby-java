@@ -165,12 +165,13 @@ dzięki czemu integracja nie przyniesie niespodzianki.
 
 1. **Serwer**
    - `Player` (interfejs): `Color getColor()`, `void send(String msg)`
-   - `SocketPlayer implements Player, Runnable`: czyta linie z gniazda i przekazuje je do
-     `GameSession`. Przy rozłączeniu woła `session.playerLeft(this)`.
+   - `SocketPlayer implements Player`: metoda `listen(session)` czyta linie z gniazda i przekazuje
+     je do `GameSession`. Po `QUIT` albo rozłączeniu woła `session.playerLeft(this)`.
    - `GameSession`: trzyma `Game` i dwóch graczy. Logika:
      - `start()` wysyła `START`, `BOARD` i `TURN WHITE`
-     - `handleMove(player, text)`, cała treść w bloku `synchronized (lock)` na prywatnym polu
-       `lock` (oba wątki graczy wołają tę metodę; PMD odrzuca `synchronized` na poziomie metody):
+     - `handleMessage(player, line)`, cała treść pod blokadą `ReentrantLock` w prywatnym polu
+       `lock` (oba wątki graczy wołają tę metodę; PMD 7 odrzuca `synchronized` zarówno na poziomie
+       metody, jak i w bloku):
        - zły format daje `INVALID`
        - jeśli ruch jest poprawny, do obu idzie `MOVED`, `BOARD` i `TURN`
        - jeśli nie, `INVALID` idzie tylko do autora ruchu

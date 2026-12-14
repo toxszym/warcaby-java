@@ -15,29 +15,29 @@ import org.junit.jupiter.api.Test;
 
 class ServerConnectionTest {
 
-    private ServerSocket listener;
+    private ServerSocket serverSocket;
     private ServerConnection connection;
     private Socket server;
 
     @BeforeEach
     void setUp() throws IOException {
-        listener = new ServerSocket(0);
-        connection = new ServerConnection(new Socket("localhost", listener.getLocalPort()));
-        server = listener.accept();
+        serverSocket = new ServerSocket(0);
+        connection = new ServerConnection(new Socket("localhost", serverSocket.getLocalPort()));
+        server = serverSocket.accept();
     }
 
     @AfterEach
     void tearDown() throws IOException {
         connection.close();
         server.close();
-        listener.close();
+        serverSocket.close();
     }
 
     @Test
     void endsLinesWithLineFeedOnEverySystem() throws IOException {
+        final byte[] expected = "MOVE A3-B4\n".getBytes(StandardCharsets.UTF_8);
         connection.send("MOVE A3-B4");
-        assertArrayEquals("MOVE A3-B4\n".getBytes(StandardCharsets.UTF_8),
-                server.getInputStream().readNBytes(11));
+        assertArrayEquals(expected, server.getInputStream().readNBytes(expected.length));
     }
 
     @Test

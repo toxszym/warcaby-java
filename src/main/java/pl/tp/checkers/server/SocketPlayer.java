@@ -33,7 +33,7 @@ public class SocketPlayer implements Player {
         this.color = color;
         this.in = new BufferedReader(
                 new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
-        this.out = new PrintWriter(socket.getOutputStream(), true, StandardCharsets.UTF_8);
+        this.out = new PrintWriter(socket.getOutputStream(), false, StandardCharsets.UTF_8);
     }
 
     @Override

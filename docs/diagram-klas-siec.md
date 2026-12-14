@@ -82,6 +82,7 @@ classDiagram
     CheckersClient ..> ConsoleView : tworzy
     ServerConnection ..> ServerMessageListener : powiadamia
     ConsoleView ..> BoardRenderer
+    BoardRenderer ..> Position
     GameSession ..> Protocol
     CheckersServer ..> Protocol
     CheckersClient ..> Protocol

@@ -22,6 +22,11 @@ Protokół tekstowy: jedna linia to jeden komunikat, a słowa oddziela spacja.
 | `MOVE <ruch>` | Ruch w formacie `A3-B4` |
 | `QUIT` | Wyjście z gry |
 
+Zachowanie serwera poza tabelami:
+- Nieznana komenda dostaje `INVALID Unknown command`.
+- Po `QUIT` serwer nic nie odpowiada i zamyka połączenie z tym graczem.
+- Po `OPPONENT_LEFT` połączenie zostaje otwarte, ale każdy ruch dostaje `INVALID Game is over`.
+
 ## Format planszy (`BOARD`)
 
 64 znaki, indeks `wiersz * 8 + kolumna`, gdzie wiersz 0 to rząd „1”, a kolumna 0 to „A”.
