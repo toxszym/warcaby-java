@@ -38,10 +38,10 @@ public final class CheckersServer {
     private static void startGame(ServerSocket listener, ExecutorService pool) throws IOException {
         // shortcut: rozłączenie białego przed dołączeniem czarnego nie jest wykrywane.
         final SocketPlayer white = new SocketPlayer(listener.accept(), Color.WHITE);
-        white.send(Protocol.WELCOME + Protocol.SEPARATOR + Color.WHITE);
-        white.send(Protocol.MESSAGE + Protocol.SEPARATOR + "Waiting for opponent");
+        white.send(Protocol.build(Protocol.WELCOME, Color.WHITE.name()));
+        white.send(Protocol.build(Protocol.MESSAGE, "Waiting for opponent"));
         final SocketPlayer black = new SocketPlayer(listener.accept(), Color.BLACK);
-        black.send(Protocol.WELCOME + Protocol.SEPARATOR + Color.BLACK);
+        black.send(Protocol.build(Protocol.WELCOME, Color.BLACK.name()));
 
         final GameSession session = new GameSession(new FakeGame(), white, black);
         session.start();
