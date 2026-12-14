@@ -15,6 +15,6 @@ public interface ServerMessageListener {
      */
     void onMessage(String line);
 
-    /** Wywoływana raz, gdy połączenie z serwerem się zamknie. */
+    /** Wywoływana raz, gdy serwer zamknie połączenie (nie po wyjściu gracza przez quit). */
     void onConnectionClosed();
 }
