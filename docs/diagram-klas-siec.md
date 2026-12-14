@@ -7,10 +7,6 @@ classDiagram
     class Game {
         <<interface>>
     }
-    class FakeGame {
-        -Color current
-        -boolean finished
-    }
     class Protocol {
         +DEFAULT_PORT$ int
         +WELCOME$ String
@@ -61,7 +57,8 @@ classDiagram
     class BoardRenderer {
         +render(String state)$ String
     }
-    Game <|.. FakeGame
+    Game <|.. CheckersGame
+    CheckersServer ..> CheckersGame : tworzy
     Player <|.. SocketPlayer
     CheckersServer ..> GameSession : tworzy
     CheckersServer ..> SocketPlayer : tworzy

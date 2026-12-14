@@ -43,7 +43,7 @@ public final class CheckersClient {
      */
     private static boolean forward(ServerConnection connection, String text) {
         if (QUIT_COMMAND.equalsIgnoreCase(text)) {
-            connection.send(Protocol.QUIT);
+            connection.quit();
             return false;
         }
         if (!text.isEmpty()) {

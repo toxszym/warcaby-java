@@ -7,6 +7,8 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicBoolean;
+import pl.tp.checkers.protocol.Protocol;
 
 /**
  * Połączenie klienta z serwerem: wysyła linie i przekazuje odebrane linie słuchaczowi.
@@ -18,6 +20,8 @@ public class ServerConnection implements Closeable {
     private final Socket socket;
     private final BufferedReader in;
     private final PrintWriter out;
+    // Ustawiane przy wyjściu gracza: wtedy zamknięcie połączenia jest oczekiwane, nie zgłaszamy go.
+    private final AtomicBoolean quitting = new AtomicBoolean();
 
     /**
      * Tworzy połączenie na otwartym gnieździe.
@@ -38,7 +42,15 @@ public class ServerConnection implements Closeable {
      * @param msg komunikat, np. "MOVE A3-B4"
      */
     public void send(String msg) {
-        out.println(msg);
+        // Zawsze \n, nie println: na Windows println wysłałby \r\n i protokół zależałby od systemu.
+        out.print(msg + "\n");
+        out.flush();
+    }
+
+    /** Wysyła QUIT. Zamknięcie połączenia po nim nie jest już zgłaszane słuchaczowi. */
+    public void quit() {
+        quitting.set(true);
+        send(Protocol.QUIT);
     }
 
     /**
@@ -56,7 +68,9 @@ public class ServerConnection implements Closeable {
         } catch (IOException ignored) {
             // Zerwane albo zamknięte połączenie kończy nasłuch tak samo jak koniec strumienia.
         } finally {
-            listener.onConnectionClosed();
+            if (!quitting.get()) {
+                listener.onConnectionClosed();
+            }
         }
     }
 

@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import pl.tp.checkers.logic.CheckersGame;
+import pl.tp.checkers.logic.StandardBoardFactory;
 import pl.tp.checkers.model.Color;
 import pl.tp.checkers.protocol.Protocol;
 
@@ -43,7 +45,8 @@ public final class CheckersServer {
         final SocketPlayer black = new SocketPlayer(listener.accept(), Color.BLACK);
         black.send(Protocol.build(Protocol.WELCOME, Color.BLACK.name()));
 
-        final GameSession session = new GameSession(new FakeGame(), white, black);
+        final GameSession session = new GameSession(
+                new CheckersGame(new StandardBoardFactory()), white, black);
         session.start();
         pool.execute(() -> white.listen(session));
         pool.execute(() -> black.listen(session));
