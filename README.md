@@ -134,3 +134,4 @@ docs/           diagramy UML (mermaid) i opis protokołu
 - [Diagram klas](docs/diagram-klas.md)
 - [Diagram sekwencji: wykonanie ruchu](docs/diagram-sekwencji.md)
 - [Diagram stanów gry](docs/diagram-stanow.md)
+- [Wzorce projektowe](docs/wzorce.md)
