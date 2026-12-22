@@ -2,7 +2,6 @@
 
 Gra w warcaby klasyczne 8x8 w architekturze klient–serwer (gniazda TCP).
 Walidacja ruchów odbywa się wyłącznie na serwerze, a klient jest konsolowy.
-Plan pracy i podział na osoby: [plan.md](plan.md).
 
 ## Wymagania
 

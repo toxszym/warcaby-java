@@ -4,7 +4,7 @@ package pl.tp.checkers.client;
  * Odbiorca komunikatów od serwera.
  *
  * <p>Observer: {@link ServerConnection} powiadamia słuchacza i nie wie, kto wyświetla komunikaty.
- * Dziś to {@code ConsoleView}, w iteracji 2 GUI zaimplementuje ten sam interfejs.
+ * W konsoli robi to {@link ConsoleView}.
  */
 public interface ServerMessageListener {
 

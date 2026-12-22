@@ -6,9 +6,8 @@ import pl.tp.checkers.model.Move;
 /**
  * Fasada gry (wzorzec Facade): jedyne wejście do logiki warcabów.
  *
- * <p>Serwer, a w kolejnych iteracjach GUI i bot, korzystają tylko z tego interfejsu
- * i nie znają planszy ani reguł (Dependency Inversion, niskie sprzężenie).
- * To kontrakt między logiką (osoba A) a siecią (osoba B): zmiany tylko po uzgodnieniu.
+ * <p>Serwer korzysta tylko z tego interfejsu i nie zna planszy ani reguł
+ * (Dependency Inversion, niskie sprzężenie).
  */
 public interface Game {
 

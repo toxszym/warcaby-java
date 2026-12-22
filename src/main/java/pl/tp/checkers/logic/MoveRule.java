@@ -8,7 +8,7 @@ import pl.tp.checkers.model.Move;
  * Jeden rodzaj ruchu (wzorzec Strategy).
  *
  * <p>Gra trzyma listę reguł i szuka pierwszej, która pasuje do ruchu. Nowy rodzaj ruchu
- * (np. ruch damki w iteracji 2) to nowa klasa, bez zmian w planszy i w pozostałych regułach.
+ * to nowa klasa, bez zmian w planszy i w pozostałych regułach.
  * Reguła dostaje ruch już po wspólnych sprawdzeniach w {@link CheckersGame}: na polu
  * startowym stoi pion gracza, a pole docelowe jest ciemne i wolne.
  */

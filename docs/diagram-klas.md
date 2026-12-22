@@ -1,7 +1,7 @@
 # Diagram klas
 
 Pełny diagram systemu (iteracja 1), scalony z [diagram-klas-logika.md](diagram-klas-logika.md)
-(osoba A) i [diagram-klas-siec.md](diagram-klas-siec.md) (osoba B).
+i [diagram-klas-siec.md](diagram-klas-siec.md).
 
 Pakiety:
 - `model`: plansza i jej elementy, bez zasad gry
@@ -236,5 +236,4 @@ classDiagram
 ```
 
 `BoardBuilder` (wzorzec Builder) jest w `src/test` i służy tylko do budowania układów w testach,
-więc nie ma go na diagramie. Zaślepki `FakeGame` też już nie ma: serwer
-tworzy prawdziwą grę `new CheckersGame(new StandardBoardFactory())`.
+więc nie ma go na diagramie.

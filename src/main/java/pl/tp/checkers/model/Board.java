@@ -5,8 +5,7 @@ import java.util.List;
 
 /**
  * Plansza 8x8 złożona z pól. Nie zna zasad gry: tylko przechowuje i przestawia piony.
- * Zasady są w pakiecie logic, dzięki czemu w kolejnych iteracjach można dodawać reguły
- * bez zmieniania planszy.
+ * Zasady są w pakiecie logic, dzięki czemu można dodawać reguły bez zmieniania planszy.
  *
  * <p>GRASP Information Expert i Creator: plansza tworzy swoje pola i wie, co na nich stoi.
  */

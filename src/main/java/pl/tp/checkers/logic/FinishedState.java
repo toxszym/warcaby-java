@@ -4,7 +4,7 @@ import pl.tp.checkers.model.Color;
 import pl.tp.checkers.model.Move;
 
 /**
- * Gra zakończona (w iteracji 1: gdy gracz się rozłączył). Każdy ruch jest odrzucany.
+ * Gra zakończona, bo gracz się rozłączył. Każdy ruch jest odrzucany.
  *
  * @param currentPlayer gracz, który miał ruch w chwili zakończenia gry
  */

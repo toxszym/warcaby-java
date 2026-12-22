@@ -1,4 +1,4 @@
 /**
- * Serwer gry: CheckersServer, GameSession, Player, SocketPlayer (osoba B).
+ * Serwer gry: CheckersServer, GameSession, Player, SocketPlayer.
  */
 package pl.tp.checkers.server;

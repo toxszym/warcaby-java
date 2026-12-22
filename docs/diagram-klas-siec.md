@@ -1,6 +1,6 @@
-# Diagram klas: protokół, serwer i klient (osoba B)
+# Diagram klas: protokół, serwer i klient
 
-Rozwijany w etapie 1, w etapie 3 scalany do [diagram-klas.md](diagram-klas.md).
+Pełny diagram systemu: [diagram-klas.md](diagram-klas.md).
 
 ```mermaid
 classDiagram

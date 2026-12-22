@@ -1,6 +1,6 @@
-# Diagram klas: model i logika (osoba A)
+# Diagram klas: model i logika
 
-Rozwijany w etapie 1, w etapie 3 scalany do [diagram-klas.md](diagram-klas.md).
+Pełny diagram systemu: [diagram-klas.md](diagram-klas.md).
 
 ```mermaid
 classDiagram
@@ -131,4 +131,4 @@ classDiagram
 ```
 
 `BoardBuilder` (wzorzec Builder) jest w `src/test` i służy tylko do budowania układów w testach.
-Klasy serwera i klienta są w [diagram-klas-siec.md](diagram-klas-siec.md) (osoba B).
+Klasy serwera i klienta są w [diagram-klas-siec.md](diagram-klas-siec.md).

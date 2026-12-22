@@ -37,7 +37,7 @@ public final class BoardRenderer {
             text.append(row + 1);
             for (int col = 0; col < SIZE; col++) {
                 // Ta sama reguła co Position.isDark(); PMD (AvoidInstantiatingObjectsInLoops)
-                // nie pozwala tworzyć Position w pętli, a Position jest w pakiecie osoby A.
+                // nie pozwala tworzyć Position w pętli.
                 final boolean dark = (col + row) % 2 == 0;
                 text.append(' ').append(dark ? state.charAt(row * SIZE + col) : LIGHT_FIELD);
             }
